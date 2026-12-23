@@ -1,0 +1,416 @@
+{
+  "editors": [
+    {
+      "id": "sn_bool",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_occ",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Not Occupied",
+            "1": "Occupied"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_online",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_num",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sn_raw",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sn_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sn_h",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-300,999",
+          "names": {
+            "999": "N/A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_t",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-998,999",
+          "names": {
+            "999": "N/A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_preset",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5,6",
+          "names": {
+            "0": "Not at preset",
+            "1": "Favorite",
+            "2": "Read",
+            "3": "Watch TV",
+            "4": "Flat",
+            "5": "Zero G",
+            "6": "Snore"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_presetcmd",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "1,2,3,4,5,6",
+          "names": {
+            "1": "Favorite",
+            "2": "Read",
+            "3": "Watch TV",
+            "4": "Flat",
+            "5": "Zero G",
+            "6": "Snore"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sn_stale_bool",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Sleep Number",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "GV0",
+          "name": "Commands Not Taking Effect",
+          "editor": "sn_stale_bool"
+        },
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false"
+          },
+          {
+            "id": "RECONNECT",
+            "name": "Reconnect",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "snside",
+      "name": "Sleep Number Side",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Occupancy",
+          "editor": "sn_occ"
+        },
+        {
+          "id": "SN",
+          "name": "Sleep Number",
+          "editor": "sn_num"
+        },
+        {
+          "id": "HEAD",
+          "name": "Head Position",
+          "editor": "sn_pct"
+        },
+        {
+          "id": "PRESS",
+          "name": "Pressure",
+          "editor": "sn_raw"
+        },
+        {
+          "id": "SCORE",
+          "name": "Sleep Score",
+          "editor": "sn_h"
+        },
+        {
+          "id": "HR",
+          "name": "Heart Rate",
+          "editor": "sn_h"
+        },
+        {
+          "id": "RR",
+          "name": "Breathing Rate",
+          "editor": "sn_h"
+        },
+        {
+          "id": "HRV",
+          "name": "HRV",
+          "editor": "sn_h"
+        },
+        {
+          "id": "TIB",
+          "name": "Time In Bed (min)",
+          "editor": "sn_t"
+        },
+        {
+          "id": "PRESET",
+          "name": "Base Position",
+          "editor": "sn_preset"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "SETSN",
+            "name": "Set Sleep Number",
+            "native": "false",
+            "format": "/sn/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Sleep Number",
+                "editor": "sn_num",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "SETHEAD",
+            "name": "Set Head Position",
+            "native": "false",
+            "format": "/pct/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Percent Raised",
+                "editor": "sn_pct",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "HEADFLAT",
+            "name": "Head Flat",
+            "native": "false"
+          },
+          {
+            "id": "SETPRESET",
+            "name": "Go To Preset",
+            "native": "false",
+            "format": "/preset/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Preset",
+                "editor": "sn_presetcmd",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "PFAV",
+            "name": "Preset Favorite",
+            "native": "false"
+          },
+          {
+            "id": "PREAD",
+            "name": "Preset Read",
+            "native": "false"
+          },
+          {
+            "id": "PTV",
+            "name": "Preset Watch TV",
+            "native": "false"
+          },
+          {
+            "id": "PFLAT",
+            "name": "Preset Flat",
+            "native": "false"
+          },
+          {
+            "id": "PZEROG",
+            "name": "Preset Zero G",
+            "native": "false"
+          },
+          {
+            "id": "PSNORE",
+            "name": "Snore (head +5%, back in 1 hour)",
+            "native": "false"
+          },
+          {
+            "id": "STOPMOVE",
+            "name": "Stop Movement",
+            "native": "false"
+          },
+          {
+            "id": "PPARTNER",
+            "name": "Partner Snore (other side head +5%, back in 1 hour)",
+            "native": "false"
+          },
+          {
+            "id": "PSNOREEND",
+            "name": "Snore End (return head now)",
+            "native": "false"
+          },
+          {
+            "id": "PPARTNEREND",
+            "name": "Partner Snore End (return other side now)",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "snbed",
+      "name": "Sleep Number Bed",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Online",
+          "editor": "sn_online"
+        },
+        {
+          "id": "FOOT",
+          "name": "Foot Position",
+          "editor": "sn_pct"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "SETFOOT",
+            "name": "Set Foot Position",
+            "native": "false",
+            "format": "/pct/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Percent Raised",
+                "editor": "sn_pct",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "FOOTFLAT",
+            "name": "Foot Flat",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}

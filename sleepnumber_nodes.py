@@ -9,7 +9,7 @@ import udi_interface
 LOGGER = udi_interface.LOGGER
 
 NA = 999                 # shown as "N/A" on the node pages
-HEALTH_EVERY_S = 3600    # sleep/health numbers are fetched about once an hour
+HEALTH_EVERY_S = 900     # sleep/health numbers are fetched every 15 minutes
 RESET_AFTER_FAILS = 3    # drop the SleepIQ sign-in only after this many failed checks in a row
 DOWN_AFTER_S = 1800      # controller Status turns Not Connected after this long without a successful check
 IDEMPOTENT = ('sn', 'head', 'foot', 'preset')   # safe to repeat once if a command fails
@@ -345,8 +345,13 @@ async def _health(bed):
         if sd is None:
             continue
         dur = getattr(sd, 'duration', None)
-        _sn['health'][bed.id + s.side.value] = {
-            'score': getattr(sd, 'sleep_score', None),
+        key = bed.id + s.side.value
+        prev = _sn['health'].get(key, {})
+        score = getattr(sd, 'sleep_score', None)
+        if not score:
+            score = prev.get('score')     # SleepIQ has no score yet: keep the last good one, not 0
+        _sn['health'][key] = {
+            'score': score,
             'hr': getattr(sd, 'heart_rate', None),
             'rr': getattr(sd, 'respiratory_rate', None),
             'hrv': getattr(sd, 'hrv', None),

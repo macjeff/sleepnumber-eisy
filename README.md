@@ -1,25 +1,6 @@
-# Sleep Number for eisy
+# Sleep Number
 
-**Put your Sleep Number bed to work in your eisy.**
-
-- Know who is in bed, so programs can lock up, dim the lights or set the heat
-- Read and set each side's Sleep Number
-- Move head and foot, or go to Favorite, Read, Watch TV, Flat and Zero G
-- Snore and Partner Snore: raise a head a little, then it comes back down after an hour
-- See the overnight numbers: sleep score, heart rate, breathing rate and HRV
-- Sides are named after the sleepers in your SleepIQ app
-- Get told if the connection is lost or a command is not taking effect
-
-**Examples:**
-
-- A "Time for Bed" program puts the bed flat and turns off the TV
-- A daily program emails you your sleep report: score, heart rate, breathing rate and HRV
-
-![A Sleep Number side node with example numbers](sleep_number_side.png)
-
-**Price:** 7-day free trial, then $15. In eisy-ui open Plugins, add a Store plugin, and pick **Sleep Number** (author macjeff).
-
-## Details
+# Sleep Number
 
 Connects a Sleep Number (SleepIQ) bed to the eisy through the SleepIQ cloud. It needs internet and your SleepIQ account; there is no local connection to the bed.
 
@@ -45,7 +26,7 @@ Connects a Sleep Number (SleepIQ) bed to the eisy through the SleepIQ cloud. It 
 
 **How movement is handled:** the bed base can only move one side at a time, and it moves a long distance in bursts: it stops by itself every half a minute or so, so a big move needs the same command again several times. The bed's position reading also comes late, so the plugin does not wait for a stop to show up in it. A head or foot command is sent, sent a second time about two and a half seconds later to wake an idle base, then sent again every five seconds (up to sixteen times) until the position reading reaches the target. The plugin reads the position about every two seconds, returns only when the move is done (or after two and a half minutes), and only then starts the next command, for the other side. A move within three percent of its target counts as arrived. The SleepIQ cloud sometimes times out, so a command that arrives while the plugin is signed out signs in first, and a failed command is tried once more.
 
-The plugin checks the bed every two minutes and the health numbers about once an hour. Restart the plugin after changing the email or password.
+The plugin checks the bed every two minutes and the health numbers (sleep score, heart rate and so on) every 15 minutes. If SleepIQ has no score for the night yet, the last good score stays instead of dropping to 0. Restart the plugin after changing the email or password.
 
 Third-party notices and license texts are in THIRD_PARTY_NOTICES.md. This plugin's own code is MIT licensed; see LICENSE.md.
 
@@ -61,10 +42,3 @@ Enter these two values and restart the plugin:
 The plugin signs in to the SleepIQ cloud with them. Only you should type them in; they are stored in the plugin's own settings on your eisy. The side nodes are named after the sleepers in the SleepIQ app, so there are no other settings.
 
 **Tip:** the Status of the Sleep Number controller node shows Connected or Not Connected. It turns Not Connected at once if the first sign-in after a start fails, and after 30 minutes without a successful check. Make a program on it to send yourself a notification. A separate notice appears if a head/foot move reports success but the position never actually changes (SleepIQ accepted the command without the bed really moving) -- that means restart the plugin.
-
-## Changelog
-
-### 1.0.0 - 2026-12
-- First release.
-
-FULLY COMPATIBLE WITH NEW EISY PLUGINS.

@@ -40,7 +40,7 @@ Supports direct UD Mobile alerts, with no program to write: one sleep score a da
 2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
 3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
 4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: score, commands, connection, bed.
-5. Score alerts: each side gets ONE sleep score alert a day, in the morning (8 AM to noon), and not again while the score keeps updating. To send the sides to different people, add `alert_groups` with the side name and group, for example `Cassie=family`; `alert_group` is then used for everyone else.
+5. Score alerts: each side gets ONE sleep score alert a day, in the morning (8 AM to noon), and not again while the score keeps updating. To send the sides to different people, add `alert_groups` with the side name and group, for example `Sam=family`; `alert_group` is then used for everyone else.
 6. Reload the eisy page, open the Sleep Number Controller node and press **Send Test Alert**.
 
 ## Alexa alerts
